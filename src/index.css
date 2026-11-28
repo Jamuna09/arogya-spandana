@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-teal; }
+}
+
+/* One deliberate motion: the ECG trace draws once on load. */
+.ecg-draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: ecg 2.4s ease-out 0.2s forwards; }
+@keyframes ecg { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ecg-draw { animation: none; stroke-dashoffset: 0; }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .print-medical-card,
+  .print-medical-card * {
+    visibility: visible !important;
+  }
+  .print-medical-card {
+    position: fixed !important;
+    inset: 24px auto auto 24px !important;
+    width: 680px !important;
+    max-width: calc(100vw - 48px) !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
